@@ -251,3 +251,48 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ===== 校勘工作台 ===== */
+.panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #e6ede7;
+  border-bottom: 1px solid var(--border);
+}
+.panel-head h3 { margin: 0; font-size: 15px; }
+.panel-hint { color: var(--muted); font-size: 12px; }
+.panel-body { padding: 14px 16px; display: grid; gap: 12px; }
+.application-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.notice-text { color: #175849; background: #eef6ea; border: 1px solid #cfe3c4; border-radius: 8px; padding: 8px 12px; }
+.warning-text { color: #8a5a00; }
+.empty-banner { border: 1px dashed #b9c8bd; background: #fafcf8; border-radius: 10px; padding: 14px 16px; }
+.empty-banner strong { display: block; margin-bottom: 6px; }
+.empty-banner p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.reason-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.9; }
+.page-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 13px; background: #f7faf5; }
+.page-chip input { margin: 0; }
+.receipt { border-left: 3px solid #708c70; background: #f7faf5; border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+.receipt h4 { margin: 0 0 6px; font-size: 14px; }
+.receipt p { margin: 4px 0; }
+.result-list, .task-list, .rescan-list { display: grid; gap: 8px; }
+.result-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: #fbfcf9; }
+.result-card p { margin: 0 0 6px; font-size: 13px; }
+.image-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+.image-strip figure { margin: 0; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; background: #fff; }
+.image-strip figcaption { font-size: 12px; color: var(--muted); }
+.task-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+.rescan-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.collation-modal { width: min(1120px, 100%); }

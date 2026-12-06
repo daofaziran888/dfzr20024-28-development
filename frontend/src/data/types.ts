@@ -18,6 +18,8 @@ export type ModuleMeta = {
   actions: string[]
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
+  /** 该模块有页级校勘入口时，工作台展示“校勘覆盖”标签页。 */
+  collation?: boolean
   metrics: string[]
 }
 

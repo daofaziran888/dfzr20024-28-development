@@ -94,5 +94,17 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
 @router.post("/{module}/{entry_id}/actions", response_model=ActionResult)
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
-    entry, message = service.run_action(entry_id, payload.action.strip())
+    entry, message = service.run_action(
+        entry_id, payload.action.strip(), payload.values)
+    return ActionResult(ok=entry is not None, message=message, entry=entry)
+
+
+@router.post("/{module}/{entry_id}/collation-confirm", response_model=ActionResult)
+def confirm_collation(module: str, entry_id: int, payload: EntryPayload) -> ActionResult:
+    """版本比对等页面的校勘结论确认：按覆盖回执确认实际校勘页。"""
+    service = require_service(module)
+    confirm = getattr(service, "confirm_collation", None)
+    if confirm is None:
+        return ActionResult(ok=False, message=f"{service.ENTITY}不支持校勘结论确认")
+    entry, message = confirm(entry_id, payload.values)
     return ActionResult(ok=entry is not None, message=message, entry=entry)

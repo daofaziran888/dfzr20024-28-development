@@ -12,6 +12,15 @@
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
+        <button
+          v-if="meta.collation"
+          class="btn"
+          data-testid="open-collation"
+          type="button"
+          @click="showCollation = true"
+        >
+          校勘覆盖
+        </button>
       </div>
     </header>
 
@@ -86,6 +95,17 @@
       </form>
     </div>
 
+    <div v-if="showCollation" class="modal-backdrop" data-testid="collation-modal">
+      <div class="modal collation-modal">
+        <div class="page-actions" style="justify-content: flex-end; margin-bottom: 0;">
+          <button class="btn" type="button" data-testid="close-collation" @click="showCollation = false">
+            关闭校勘覆盖
+          </button>
+        </div>
+        <CollationWorkbenchView />
+      </div>
+    </div>
+
     <footer class="page-foot">
       <span>共 {{ total }} 条{{ meta.name }}记录</span>
       <span v-if="errorMessage" class="error-text">{{ errorMessage }}</span>
@@ -104,6 +124,7 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import CollationWorkbenchView from '@/views/CollationWorkbenchView.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -113,6 +134,7 @@ const errorMessage = ref('')
 const filters = ref<Record<string, string>>({})
 const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
+const showCollation = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
 const stats = computed(() => [

@@ -8,6 +8,10 @@ from pathlib import Path
 import sqlite3
 
 from app.seed import SEED_ROWS
+from app.collation_seed import LEDGER_SEED_ROWS
+
+# 页级校勘账本是内部账本，不作为对外业务模块计数。
+INTERNAL_MODULES = {"collation_ledger"}
 
 
 class Store:
@@ -23,7 +27,8 @@ class Store:
                 "INSERT OR IGNORE INTO modules VALUES (?,?)",
                 [
                     (name, json.dumps(rows, ensure_ascii=False))
-                    for name, rows in SEED_ROWS.items()
+                    for name, rows in [*SEED_ROWS.items(),
+                                       ("collation_ledger", LEDGER_SEED_ROWS)]
                 ],
             )
 
@@ -53,7 +58,7 @@ class Store:
         return json.loads(row[0]) if row else []
 
     def module_names(self):
-        return sorted(SEED_ROWS)
+        return sorted(name for name in SEED_ROWS if name not in INTERNAL_MODULES)
 
     def rows(self, module):
         active = self.active.get()
@@ -72,6 +77,8 @@ class Store:
             for key, encoded in db.execute(
                 "SELECT name, records FROM modules ORDER BY name"
             ):
+                if key in INTERNAL_MODULES:
+                    continue
                 rows = json.loads(encoded)
                 modules.append(
                     dict(
